@@ -1,6 +1,6 @@
 class Particle {
-// setting the co-ordinates, radius and the
-// speed of a particle in both the co-ordinates axes.
+  // setting the coordinates, radius and the
+  // speed of a particle in both the coordinates axes.
   constructor(spriteOptions){
     this.x = random(0,width);
     this.y = random(0,height);
@@ -10,12 +10,12 @@ class Particle {
     this.sprite = random(spriteOptions);
   }
 
-// creation of a particle.
+  // creation of a particle.
   createParticle() {
     image(this.sprite, this.x, this.y, this.r, this.r);
   }
 
-// setting the particle in motion.
+  // setting the particle in motion.
   moveParticle() {
     if(this.x < 0 || this.x > width)
       this.xSpeed*=-1;
@@ -23,6 +23,32 @@ class Particle {
       this.ySpeed*=-1;
     this.x+=this.xSpeed;
     this.y+=this.ySpeed;
+  }
+
+  // collision detection with another particle.
+  collideWith(other) {
+    let distance = dist(this.x, this.y, other.x, other.y);
+    if(distance < this.r + other.r) {
+      // Calculate direction vector between particles
+      let dx = other.x - this.x;
+      let dy = other.y - this.y;
+      
+      // Separate particles to prevent overlap
+      let overlap = (this.r + other.r) - distance;
+      let moveX = (dx / distance) * (overlap / 2);
+      let moveY = (dy / distance) * (overlap / 2);
+      
+      this.x -= moveX;
+      this.y -= moveY;
+      other.x += moveX;
+      other.y += moveY;
+      
+      // Reverse velocity components to bounce apart
+      this.xSpeed *= -1;
+      this.ySpeed *= -1;
+      other.xSpeed *= -1;
+      other.ySpeed *= -1;
+    }
   }
 
 }

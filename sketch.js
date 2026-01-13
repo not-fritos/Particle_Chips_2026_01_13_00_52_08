@@ -32,5 +32,10 @@ function draw() {
   for(let i = 0;i<particles.length;i++) {
     particles[i].createParticle();
     particles[i].moveParticle();
+    
+    // check collisions with all other particles
+    for(let j = i + 1;j<particles.length;j++) {
+      particles[i].collideWith(particles[j]);
+    }
   }
 }
